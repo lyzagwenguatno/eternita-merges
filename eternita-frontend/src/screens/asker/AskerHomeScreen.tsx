@@ -16,9 +16,16 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BookPageFlip } from "../../components/BookPageFlip";
 import { AssistantLauncher } from "../../components/AssistantLauncher";
+<<<<<<< HEAD
+import { ApiError } from "../../lib/api-client";
+import { AskerBucketListScreen } from "./AskerBucketListScreen";
+import { askBackend, type AskResult } from "../../features/ai/api";
+import { getLegacyStatus, requestLegacyAccess } from "../../features/legacy/api";
+=======
 import { ApiError } from "../../api/client";
 import { AskerBucketListScreen } from "./AskerBucketListScreen";
 import { askBackend, getLegacyStatus, requestLegacyAccess, type AskResult } from "../../features/api-auxiliary";
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 import { getRecipientEntrySummary } from "../../features/diary/api";
 import {
   listRecipientFinalWishes,

@@ -5,9 +5,15 @@ import { ActivityIndicator, Text, View } from "react-native";
 import { EternitaButton } from "../components/EternitaButton";
 import { EternitaFrame } from "../components/EternitaFrame";
 import { EternitaIntro } from "../components/EternitaIntro";
+<<<<<<< HEAD
+import { WelcomeScreen } from "../screens/auth/WelcomeScreen";
+import { getCurrentProfile, isProfileNotRegistered } from "../features/account/api";
+import { getFirebaseAuth } from "../lib/firebase/firebase";
+=======
 import { WelcomeScreen } from "../screens/WelcomeScreen";
 import { getCurrentProfile, isProfileNotRegistered } from "../features/account/api";
 import { getFirebaseAuth } from "../features/account/firebase";
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 
 export default function WelcomeRoute() {
   const router = useRouter();

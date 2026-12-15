@@ -23,8 +23,8 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BookPageFlip } from "../../components/BookPageFlip";
 import { AssistantLauncher } from "../../components/AssistantLauncher";
-import { ApiError } from "../../api/client";
-import { getActivePolicy } from "../../features/api-auxiliary";
+import { ApiError } from "../../lib/api-client";
+import { getActivePolicy } from "../../features/policy/api";
 import {
   createEntry,
   editEntry,

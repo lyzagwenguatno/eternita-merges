@@ -1,3 +1,6 @@
+<<<<<<< HEAD
+export { default } from "../screens/shared/AssistantScreen";
+=======
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -311,3 +314,4 @@ const styles = StyleSheet.create({
   inlineError: { color: "#8B251B", marginBottom: 6, fontFamily: "Georgia", fontSize: 12 },
   privacy: { color: "#775333", marginTop: 8, textAlign: "center", fontFamily: "Georgia", fontSize: 11 },
 });
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247

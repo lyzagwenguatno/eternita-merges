@@ -9,10 +9,70 @@ Eternita (Alaala) is a privacy-controlled personal AI diary. The owner can write
 3. LYZA GWEN GUATNO
 4. LOVELY MONTAÑO
 
+<<<<<<< HEAD
+## Project Links
+
+- **Test Plan:** _(paste link here)_
+- **Prototype (Figma):** _(paste link here)_
+
+## Quick Start (run everything with one command)
+
+Requirements: Node.js 22+, a Firebase project (Authentication + Firestore), a Firebase service-account key, and a Gemini API key.
+
+1. Copy `eternita-backend/.env.example` to `eternita-backend/.env` and `eternita-frontend/.env.example` to `eternita-frontend/.env`, then fill them in.
+2. Put the Firebase Admin key at `eternita-backend/firebase/serviceAccountKey.json`.
+3. From the repository root:
+
+```bash
+npm run install:all   # first time only
+npm run dev           # starts backend (port 3000) and frontend (port 8081) together
+```
+
+On Windows you can also double-click `START.bat`. To deploy on Render, see [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
+=======
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 ## Repository Structure
 
 ```text
 Eternita/
+<<<<<<< HEAD
+├── README.md
+├── package.json                  # root scripts: npm run install:all / npm run dev
+├── START.bat                     # Windows: double-click to run everything
+├── render.yaml                   # Render deployment (backend + frontend)
+│
+├── eternita-backend/             # NestJS API
+│   ├── src/
+│   │   ├── main.ts, app.module.ts
+│   │   ├── auth/  account/  people/        # identity, profiles, invitations
+│   │   ├── diary/  pipeline/  storage/     # diary entries, text pipeline, hash chain
+│   │   ├── policy/                         # lexer, parser, compiler, Prolog evaluator
+│   │   ├── legacy/                         # letters, final wishes, death verification
+│   │   ├── ai/                             # Gemini, access-filtered context, citations
+│   │   ├── domain/                         # core classes from the class diagram
+│   │   ├── config/  common/  health/       # Firebase setup, filters/pipes, health check
+│   ├── prolog/                   # access_rules.pl (Prolog access rules)
+│   ├── scripts/                  # dev helpers (get-token, verify-gemini, prolog-smoke)
+│   └── test/                     # mirrors src/: ai, config, diary, domain, legacy,
+│                                 # people, pipeline, policy, storage, support
+│
+├── eternita-frontend/            # Expo / React Native app (web + mobile)
+│   ├── assets/
+│   └── src/
+│       ├── app/                  # Expo Router routes only (one thin file per URL)
+│       ├── screens/              # auth/, owner/, asker/, shared/
+│       ├── components/           # reusable UI pieces
+│       ├── features/             # backend calls grouped by feature (api.ts each)
+│       └── lib/                  # api-client.ts, firebase/ setup
+│
+└── docs/                         # all documentation
+    ├── uml/                      # use case, sequence, and class diagrams
+    ├── policy-grammar.md / .ebnf # policy language grammar (the .ebnf is read by tests)
+    ├── ai-design-note.md, ai-use-log.md
+    ├── extra-features.md, design-report-outline.md
+    └── DEPLOY.md
+=======
 ├── .gitignore
 ├── README.md
 ├── docs/
@@ -62,14 +122,21 @@ Eternita/
     ├── Test_Data.json
     ├── Test_Execution_Log.md
     └── Test_Plan.md
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 ```
 
 | Folder | Purpose |
 | --- | --- |
+<<<<<<< HEAD
+| `eternita-backend/` | NestJS API, Prolog access rules, and backend tests |
+| `eternita-frontend/` | Expo and React Native app for web and mobile |
+| `docs/` | Diagrams, AI notes, grammar, and the deployment guide |
+=======
 | `docs/` | Shared AI design and usage notes |
 | `eternita-backend/` | NestJS API, Prolog access rules, and backend tests |
 | `eternita-frontend/` | Expo and React Native app for web and mobile |
 | `Test_Plan/` | Test cases, test data, execution logs, and references |
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 
 ## Branching Convention
 
@@ -180,6 +247,8 @@ npm test -- --runInBand
 - A matching denial overrides an allow rule.
 - Diary entries with any denied topic must not be sent to Gemini.
 
+<<<<<<< HEAD
+=======
 ## Project Documentation
 
 Shared project notes are stored in `docs/`:
@@ -196,12 +265,23 @@ Test planning files are stored in `Test_Plan/`:
 - `Test_Plan/Resources_And_References.md` — Test resources and references
 - `Test_Plan/AI_Use_Logs.md` — AI use logs
 
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 ## Frontend Development
 
 The frontend is a React Native app built with Expo and TypeScript. It runs on Android, iOS, and the web. Expo Router uses files in `eternita-frontend/src/app/` for navigation.
 
 ### What the frontend does
 
+<<<<<<< HEAD
+The frontend displays screens and collects user input; every data call goes through the backend with a Firebase ID token.
+
+1. Start at the welcome screen, then register as an **Owner**, or as an **Asker** (recipient) using an invite code from an owner.
+2. Verify the email address (a Firebase verification email is sent), then sign in. Password reset is supported.
+3. Owners land on the owner home (diary, constellation, mood calendar, bucket list, legacy mode, policy editor) and can open the AI assistant and profile settings.
+4. Askers land on the asker home, where they ask questions about the owner's diary and view only what the owner's policy allows.
+
+Registration creates a Firebase Authentication account and the Firestore profile through the authenticated backend. Firestore is never accessed directly by the app.
+=======
 The frontend displays screens and collects user input. The current app follows the opening Eternita prototype flow:
 
 1. Start at the welcome screen and select **Get Started**.
@@ -212,6 +292,7 @@ The frontend displays screens and collects user input. The current app follows t
 6. The Owner and Asker pages are empty placeholders with navigation between them.
 
 Registration creates a Firebase Authentication account, then creates the owner's Firestore profile through the authenticated backend. Sign-in validates the Firebase user and backend profile. Diary entries are saved and loaded through the backend using Firebase ID tokens; Firestore is not accessed directly by the app.
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 
 ### Frontend environment
 
@@ -237,6 +318,18 @@ npm run web
 
 | Path | Purpose |
 | --- | --- |
+<<<<<<< HEAD
+| `eternita-frontend/src/app/` | Expo Router routes only; each file maps to one URL |
+| `eternita-frontend/src/screens/auth/` | Welcome, register, verify email, sign in, reset password, face preview |
+| `eternita-frontend/src/screens/owner/` | Owner home, bucket list, legacy mode, second-user preview |
+| `eternita-frontend/src/screens/asker/` | Asker home and asker bucket list |
+| `eternita-frontend/src/screens/shared/` | Screens used by both roles (assistant, profile) |
+| `eternita-frontend/src/components/` | Shared buttons, frame, intro, and page-flip components |
+| `eternita-frontend/src/features/` | Backend API functions grouped by feature (`account`, `ai`, `diary`, `legacy`, `people`, `policy`, `bucket-list`, `speech`) |
+| `eternita-frontend/src/lib/` | Shared backend request client and Firebase setup |
+
+When adding a screen, put its layout in `src/screens/<area>/` and connect it with a one-line route in `src/app/` (`export { default } from "../screens/<area>/<Name>Screen";`). Firebase Web configuration is public client configuration; never put Firebase Admin service-account credentials, passwords, or ID tokens in frontend source code.
+=======
 | `eternita-frontend/src/app/` | Expo Router routes and app navigation |
 | `eternita-frontend/src/screens/` | Welcome, registration, demo verification, sign-in, face preview, and home layouts |
 | `eternita-frontend/src/components/` | Shared buttons and frame layout |
@@ -244,6 +337,7 @@ npm run web
 | `eternita-frontend/src/api/` | Shared backend request client |
 
 When adding a screen, put its layout in `src/screens/` and connect it through `src/app/`. Firebase Web configuration is public client configuration; never put Firebase Admin service-account credentials, passwords, or ID tokens in frontend source code.
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 
 ## Important Files
 
@@ -259,6 +353,9 @@ API keys
 
 ## Documentation
 
+<<<<<<< HEAD
+Everything lives in [`docs/`](docs/): UML diagrams in `docs/uml/`, the AI design note and usage log, the policy grammar, extra-feature approvals, the design report outline, and the deployment guide.
+=======
 Project documentation is stored in the `docs/` folder:
 
 - `docs/uml/` — Use case, sequence, and class diagrams
@@ -269,3 +366,4 @@ Project reports are stored in the `reports/` folder:
 
 - `reports/progress-reports/`
 - `reports/testing-reports/`
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247

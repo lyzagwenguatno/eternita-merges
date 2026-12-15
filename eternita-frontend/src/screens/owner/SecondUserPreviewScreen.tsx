@@ -1,7 +1,7 @@
 import { useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { getFirebaseAuth } from "../../features/account/firebase";
+import { getFirebaseAuth } from "../../lib/firebase/firebase";
 import { createInvite, type Invite } from "../../features/people/api";
 import { listEntries, type DiaryEntry } from "../../features/diary/api";
 

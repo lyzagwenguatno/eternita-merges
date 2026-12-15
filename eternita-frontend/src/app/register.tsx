@@ -1,7 +1,13 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
+<<<<<<< HEAD
+import { RegisterScreen } from "../screens/auth/RegisterScreen";
+import { getCurrentProfile, isProfileNotRegistered, registerOwner } from "../features/account/api";
+import { getFirebaseAuth } from "../lib/firebase/firebase";
+=======
 import { RegisterScreen } from "../screens/RegisterScreen";
 import { getCurrentProfile, isProfileNotRegistered, registerOwner } from "../features/account/api";
 import { getFirebaseAuth } from "../features/account/firebase";
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 import { createUserWithEmailAndPassword, sendEmailVerification, signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { InviteJoinError, joinWithInvite } from "../features/people/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";

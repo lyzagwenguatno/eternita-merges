@@ -1,3 +1,6 @@
+<<<<<<< HEAD
+export { default } from "../screens/shared/ProfileScreen";
+=======
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -319,3 +322,4 @@ const styles = StyleSheet.create({
   disabled: { opacity: 0.55 },
   buttonText: { color: COLORS.light, fontWeight: "700" },
 });
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247

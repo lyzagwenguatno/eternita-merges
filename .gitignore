@@ -1,3 +1,9 @@
+<<<<<<< HEAD
+﻿node_modules/
+dist/
+.env
+.env.*
+=======
 node_modules/
 dist/
 .env
@@ -13,3 +19,6 @@ firebase/serviceAccountKey.json
 # keep the templates, ignore the real env files
 !.env.example
 !**/.env.example
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
+
+eternita-backend/firebase/serviceAccountKey.json

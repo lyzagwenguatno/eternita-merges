@@ -1,3 +1,6 @@
+<<<<<<< HEAD
+export { default } from "../screens/auth/ResetPasswordScreen";
+=======
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, TextInput, View } from "react-native";
@@ -165,3 +168,4 @@ const styles = StyleSheet.create({
   error: { color: "#7A1D12", lineHeight: 20, textAlign: "center" },
   success: { color: "#245C2B", lineHeight: 20, textAlign: "center" },
 });
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247

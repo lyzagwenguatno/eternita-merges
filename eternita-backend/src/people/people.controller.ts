@@ -1,7 +1,15 @@
+<<<<<<< HEAD
+import { Body, Controller, ForbiddenException, Get, NotFoundException, Param, Patch, Post, Req, UseGuards } from "@nestjs/common";
+import { getDb } from "../config/firebase";
+import { AuthGuard } from "../auth/auth.guard";
+import { ZodValidationPipe } from "../common/zod-validation.pipe";
+import { bucketListAccessSchema, BucketListAccessDto } from "../bucket-list/bucket-list.dto";
+=======
 import { Body, Controller, Get, Post, Req, UseGuards } from "@nestjs/common";
 import { getDb } from "../config/firebase";
 import { AuthGuard } from "../auth/auth.guard";
 import { ZodValidationPipe } from "../common/zod-validation.pipe";
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 import { createInviteSchema, CreateInviteDto, joinInviteSchema, JoinInviteDto } from "./people.dto";
 import { ApiBadRequestResponse, ApiBearerAuth, ApiBody, ApiCreatedResponse, ApiOperation, ApiResponse, ApiTags, ApiUnauthorizedResponse } from "@nestjs/swagger";
 
@@ -154,9 +162,42 @@ export class PeopleController {
         ownerUid: data.ownerUid,
         name: data.name,
         handle: data.handle,
+<<<<<<< HEAD
+        ...(data.canViewBucketList === true ? { canViewBucketList: true } : {}),
+=======
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
       };
     });
 
     return { people };
   }
+<<<<<<< HEAD
+
+  @Patch("people/:personUid/bucket-list-access")
+  @ApiOperation({ summary: "Allow or stop a trusted person from viewing the owner's bucket list (read-only)" })
+  @ApiUnauthorizedResponse({ description: "Missing, invalid, or expired Firebase ID token" })
+  async setBucketListAccess(
+    @Req() request: any,
+    @Param("personUid") personUid: string,
+    @Body(new ZodValidationPipe(bucketListAccessSchema)) body: BucketListAccessDto
+  ) {
+    const db = getDb();
+    const ownerUid = request.uid;
+
+    const owner = await db.collection("users").doc(ownerUid).get();
+    if (!owner.exists || owner.data()?.role !== "owner") {
+      throw new ForbiddenException("Only an owner can change bucket-list access.");
+    }
+
+    const personRef = db.collection("users").doc(personUid);
+    const person = await personRef.get();
+    if (!person.exists || person.data()?.ownerUid !== ownerUid || person.data()?.role !== "recipient") {
+      throw new NotFoundException("Person not found.");
+    }
+
+    await personRef.update({ canViewBucketList: body.enabled });
+    return { uid: personUid, canViewBucketList: body.enabled };
+  }
+=======
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 }

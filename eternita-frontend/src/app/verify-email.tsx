@@ -1,8 +1,14 @@
 import { useCallback } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
+<<<<<<< HEAD
+import { VerifyEmailScreen } from "../screens/auth/VerifyEmailScreen";
+import { getCurrentProfile } from "../features/account/api";
+import { getFirebaseAuth, signOut } from "../lib/firebase/firebase";
+=======
 import { VerifyEmailScreen } from "../screens/VerifyEmailScreen";
 import { getCurrentProfile } from "../features/account/api";
 import { getFirebaseAuth, signOut } from "../features/account/firebase";
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 import { sendEmailVerification } from "firebase/auth";
 
 export default function VerifyEmailRoute() {

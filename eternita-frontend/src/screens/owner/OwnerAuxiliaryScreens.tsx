@@ -3,13 +3,17 @@ import * as ImagePicker from "expo-image-picker";
 import { Image } from "expo-image";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
-import { askBackend, getMoodCalendar, getOnThisDay, type AskResult, type MoodDay, type OnThisDayEntry } from "../../features/api-auxiliary";
+import { askBackend, type AskResult } from "../../features/ai/api";
 import {
   checkOwnerEntryChain,
   getConstellationPhoto,
+  getMoodCalendar,
+  getOnThisDay,
   listConstellationEntries,
   removeConstellationPhoto,
   uploadConstellationPhoto,
+  type MoodDay,
+  type OnThisDayEntry,
 } from "../../features/diary/api";
 import { listPeople, type Person } from "../../features/people/api";
 import { LegacyModeScreen } from "./LegacyModeScreen";

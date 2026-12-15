@@ -4,7 +4,11 @@ import { useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AskerHomeScreen } from "../screens/asker/AskerHomeScreen";
 import { getCurrentProfile } from "../features/account/api";
+<<<<<<< HEAD
+import { getFirebaseAuth, onIdTokenChanged, signOut } from "../lib/firebase/firebase";
+=======
 import { getFirebaseAuth, onIdTokenChanged, signOut } from "../features/account/firebase";
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 import { joinWithInvite } from "../features/people/api";
 
 export default function AskerHomeRoute() {

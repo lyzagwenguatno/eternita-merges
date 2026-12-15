@@ -1,4 +1,8 @@
+<<<<<<< HEAD
+import { apiRequest } from "../../lib/api-client";
+=======
 import { apiRequest } from "../../api/client";
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 
 export type LetterOfWishes = {
   itemId: string;
@@ -135,3 +139,44 @@ export function submitSimulatedDeathReport(idToken: string, ownerUid: string) {
     body: { ownerUid },
   });
 }
+<<<<<<< HEAD
+
+export function getLegacyStatus(idToken: string, ownerUid: string) {
+  return apiRequest<{ status: string; requestId?: string; canReportDeath?: boolean; deathReportStatus?: "pending" | "confirmed" }>(`/legacy/status/${encodeURIComponent(ownerUid)}`, { idToken });
+}
+
+export function requestLegacyAccess(idToken: string, ownerUid: string) {
+  return apiRequest<{ status: string; requestId: string }>("/legacy/request", {
+    method: "POST", idToken, body: { ownerUid },
+  });
+}
+
+export interface OwnerLegacyRequest {
+  requestId: string;
+  requesterUid?: string;
+  status: string;
+}
+
+export function listOwnerLegacyRequests(idToken: string) {
+  return apiRequest<OwnerLegacyRequest[]>("/legacy/requests", { idToken });
+}
+
+export function approveLegacyRequest(idToken: string, requestId: string) {
+  return apiRequest<OwnerLegacyRequest>(`/legacy/requests/${encodeURIComponent(requestId)}/approve`, {
+    method: "POST", idToken,
+  });
+}
+
+export function denyLegacyRequest(idToken: string, requestId: string) {
+  return apiRequest<OwnerLegacyRequest>(`/legacy/requests/${encodeURIComponent(requestId)}/deny`, {
+    method: "POST", idToken,
+  });
+}
+
+export function activateLegacyRequest(idToken: string, requestId: string) {
+  return apiRequest<OwnerLegacyRequest>(`/legacy/requests/${encodeURIComponent(requestId)}/activate`, {
+    method: "POST", idToken,
+  });
+}
+=======
+>>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
