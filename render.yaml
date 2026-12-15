@@ -1,0 +1,53 @@
+# Render Blueprint: deploys backend (API) + frontend (Expo web) from this one repo.
+services:
+  - type: web
+    name: eternita-backend
+    runtime: node
+    rootDir: eternita-backend
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: node dist/src/main.js
+    healthCheckPath: /api-json
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: APP_ENV
+        value: production
+      # Upload serviceAccountKey.json as a Secret File named serviceAccountKey.json
+      - key: FIREBASE_KEY_PATH
+        value: /etc/secrets/serviceAccountKey.json
+      - key: FIREBASE_PROJECT_ID
+        value: eternita-66dc4
+      - key: GEMINI_API_KEY
+        sync: false
+      # Your frontend URL after it deploys, e.g. https://eternita-frontend.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+
+  - type: web
+    name: eternita-frontend
+    runtime: static
+    rootDir: eternita-frontend
+    buildCommand: npm install && npx expo export --platform web
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: EXPO_PUBLIC_FIREBASE_API_KEY
+        sync: false
+      - key: EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN
+        value: eternita-66dc4.firebaseapp.com
+      - key: EXPO_PUBLIC_FIREBASE_PROJECT_ID
+        value: eternita-66dc4
+      - key: EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET
+        value: eternita-66dc4.appspot.com
+      - key: EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+        sync: false
+      - key: EXPO_PUBLIC_FIREBASE_APP_ID
+        sync: false
+      # Your backend URL after it deploys, e.g. https://eternita-backend.onrender.com
+      - key: EXPO_PUBLIC_API_BASE_URL
+        sync: false
