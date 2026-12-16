@@ -1,9 +1,5 @@
 import { Platform } from "react-native";
-<<<<<<< HEAD
 import { apiRequest, getApiUrl } from "../../lib/api-client";
-=======
-import { apiRequest, getApiUrl } from "../../api/client";
->>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 
 type NativePhotoPart = { uri: string; name: string; type: string };
 type NativePhotoFormData = FormData & {
@@ -293,7 +289,6 @@ export function listEntryVersions(
     { idToken }
   );
 }
-<<<<<<< HEAD
 
 export interface MoodDay {
   date: string;
@@ -318,5 +313,3 @@ export function getOnThisDay(idToken: string, date?: string) {
   const query = date ? `?date=${encodeURIComponent(date)}` : "";
   return apiRequest<{ date: string; entries: OnThisDayEntry[]; totalEntries: number }>(`/entries/on-this-day${query}`, { idToken });
 }
-=======
->>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247

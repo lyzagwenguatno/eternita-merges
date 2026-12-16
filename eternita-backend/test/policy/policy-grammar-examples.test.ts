@@ -3,11 +3,7 @@ import { resolve } from "node:path";
 import { parsePolicy } from "../../src/policy/parser";
 import { PolicySyntaxError } from "../../src/policy/policy-syntax-error";
 
-<<<<<<< HEAD
 const grammar = readFileSync(resolve(__dirname, "../../../docs/policy-grammar.ebnf"), "utf8");
-=======
-const grammar = readFileSync(resolve(__dirname, "../../docs/policy-grammar.ebnf"), "utf8");
->>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 
 /** Extract the policy text immediately following a labelled example comment. */
 function readExample(label: string): string {

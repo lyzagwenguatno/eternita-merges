@@ -6,11 +6,7 @@ import {
   getFirebaseAuth,
   onIdTokenChanged,
   signOut,
-<<<<<<< HEAD
 } from "../lib/firebase/firebase";
-=======
-} from "../features/account/firebase";
->>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 import { getCurrentProfile } from "../features/account/api";
 
 export default function OwnerHomeRoute() {

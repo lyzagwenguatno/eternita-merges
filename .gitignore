@@ -1,24 +1,6 @@
-<<<<<<< HEAD
 ﻿node_modules/
 dist/
 .env
 .env.*
-=======
-node_modules/
-dist/
-.env
-.env*
-firebase/serviceAccountKey.json
-**/firebase/serviceAccountKey.json
-**/serviceAccountKey*.json
-**/credentials*.json
-*.pem
-*.p12
-*.key
-
-# keep the templates, ignore the real env files
-!.env.example
-!**/.env.example
->>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 
 eternita-backend/firebase/serviceAccountKey.json

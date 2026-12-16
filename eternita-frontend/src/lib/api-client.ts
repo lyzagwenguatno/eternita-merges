@@ -25,6 +25,8 @@ function getApiBaseUrl(): string {
   const baseUrl = process.env.EXPO_PUBLIC_API_BASE_URL?.replace(/\/+$/, "");
 
   if (!baseUrl) {
+    // Single host: the backend also serves the web app, so use the same origin.
+    if (typeof window !== "undefined" && window.location?.origin) return window.location.origin;
     throw new Error("EXPO_PUBLIC_API_BASE_URL is not configured.");
   }
 

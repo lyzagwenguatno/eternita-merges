@@ -2,7 +2,6 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
-<<<<<<< HEAD
 import { ApiError } from "../../lib/api-client";
 import { getCurrentProfile } from "../../features/account/api";
 import { createInvite, listPeople, setBucketListAccess, setDeathReporter, unregisterTrustedPerson, type Invite, type Person } from "../../features/people/api";
@@ -16,35 +15,13 @@ import {
   listFinalWishes,
   listLettersOfWishes,
   listOwnerLegacyRequests,
-=======
-import { ApiError } from "../../api/client";
-import { getCurrentProfile } from "../../features/account/api";
-import { createInvite, listPeople, setBucketListAccess, setDeathReporter, unregisterTrustedPerson, type Invite, type Person } from "../../features/people/api";
-import {
-  activateLegacyRequest,
-  approveLegacyRequest,
-  denyLegacyRequest,
-  getActivePolicy,
-  listOwnerLegacyRequests,
-  savePolicy,
-  type OwnerLegacyRequest,
-} from "../../features/api-auxiliary";
-import {
-  createFinalWishes,
-  createLetterOfWishes,
-  listFinalWishes,
-  listLettersOfWishes,
->>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
   freezeActivePolicy,
   getDeathTriggerStatus,
   publishFinalWishes,
   publishLetterOfWishes,
   type FinalWishes,
   type LetterOfWishes,
-<<<<<<< HEAD
   type OwnerLegacyRequest,
-=======
->>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 } from "../../features/legacy/api";
 import type { DiaryEntryItem } from "./OwnerHomeScreen";
 

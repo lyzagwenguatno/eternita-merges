@@ -1,4 +1,7 @@
 import { NestFactory } from "@nestjs/core";
+import { NestExpressApplication } from "@nestjs/platform-express";
+import { existsSync } from "fs";
+import { resolve } from "path";
 import { BadRequestException, ValidationPipe } from "@nestjs/common";
 import { AppModule } from "./app.module";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
@@ -25,7 +28,7 @@ export function getCorsAllowedOrigins(environment: NodeJS.ProcessEnv = process.e
 }
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -52,6 +55,19 @@ async function bootstrap() {
     methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Authorization", "Content-Type"],
   });
+
+  // Single host: serve the exported Expo web build from this same server.
+  const webDist = resolve(process.env.FRONTEND_DIST ?? resolve(process.cwd(), "..", "eternita-frontend", "dist"));
+  if (existsSync(resolve(webDist, "index.html"))) {
+    app.useStaticAssets(webDist, { index: false });
+    app.use((req: any, res: any, next: () => void) => {
+      const wantsPage = req.method === "GET" && String(req.headers.accept ?? "").includes("text/html");
+      if (!wantsPage || req.path === "/api" || req.path.startsWith("/api/")) return next();
+      res.sendFile(resolve(webDist, "index.html"));
+    });
+  } else {
+    console.warn(`Frontend build not found at ${webDist}. Run "npm run build:web" first.`);
+  }
 
   const openApiConfig = new DocumentBuilder()
     .setTitle("Eternita / Alaala Backend API")

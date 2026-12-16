@@ -1,11 +1,6 @@
 import { useRouter } from "expo-router";
-<<<<<<< HEAD
 import { SignInScreen } from "../screens/auth/SignInScreen";
 import { getFirebaseAuth } from "../lib/firebase/firebase";
-=======
-import { SignInScreen } from "../screens/SignInScreen";
-import { getFirebaseAuth } from "../features/account/firebase";
->>>>>>> d539e47b0ac76c8fccc9da4c1c063f19fda34247
 import { sendPasswordResetEmail, signInWithEmailAndPassword } from "firebase/auth";
 import { getCurrentProfile, isProfileNotRegistered } from "../features/account/api";
 
